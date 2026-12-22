@@ -12,6 +12,34 @@ from pathlib import Path
 from statistics import median
 
 
+ASTRA_SERIES = "opus56-astra62-glm54-expert-2026-12-22-r2"
+
+
+def competition_games(plan, state):
+    """Keep the frozen schedule intact and use the same cohort for audit and display."""
+    games = list(zip(plan["games"], state["games"], strict=True))
+    if state["id"] != plan["id"]:
+        raise ValueError("State belongs to a different series")
+    for ordinal, (scheduled, recorded) in enumerate(games, 1):
+        if scheduled["ordinal"] != ordinal or scheduled["config"]["id"] != recorded["id"]:
+            raise ValueError("State does not match frozen schedule")
+    if plan["id"] == ASTRA_SERIES:
+        # API access was lost during games 9 and 10. Neither belongs in the standings.
+        if [g["status"] for _, g in games] != ["completed"] * 9 + ["incomplete"]:
+            raise ValueError("Unexpected disposition of the December series")
+        return games[:8]
+    return games
+
+
+def winner_seat(summary):
+    """Arena versions record either an entrant key or the player's display name."""
+    matches = [p["seat"] for p in summary["players"]
+               if summary["winner"] in (p["entrantId"], p["name"])]
+    if len(matches) != 1:
+        raise ValueError("A completed game needs one audited engine winner")
+    return matches[0]
+
+
 def entrant_key(player):
     """Match the arena's instance keys, including the original Baseten format."""
     if player.get("entrantId"):
@@ -45,7 +73,7 @@ def audit(series):
     latency = defaultdict(list)
     inventory, rounds, conversations, notes, errors = [], [], [], [], []
     all_closures = Counter()
-    for schedule, recorded in zip(plan["games"], state["games"], strict=True):
+    for schedule, recorded in competition_games(plan, state):
         config, expected = schedule["config"], recorded["summary"]
         game_id = config["id"]
         assert recorded["id"] == game_id and recorded["status"] == "completed"
@@ -142,7 +170,7 @@ def audit(series):
         assert result["players"] == view["game"]["players"]
         assert len(offers) == sum(closures.values()) and traded == closures["accepted"]
         assert result["turn"] == expected["turn"] and count + 1 == expected["events"]
-        assert entrant_key(config["players"][winner]) == expected["winner"]
+        assert winner_seat(expected) == winner
         points = [player["points"] for player in result["players"]]
         for player in expected["players"]:
             seat = player["seat"]

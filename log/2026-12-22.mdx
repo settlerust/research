@@ -1,0 +1,38 @@
+---
+title: "Eight games with Astra, Opus, GLM and Expert"
+summary: "The first eight games completed two full rotations of starting positions. Two later games lost model access."
+---
+
+# Eight games with Astra, Opus, GLM and Expert
+
+The [eight-game tournament](../reports/astra-expert.mdx) compared three
+language models with the regular Expert under the same board rules.
+Astra won five games and averaged 9.25 points. Each opponent won once.
+The arena scheduled ten games and ranked players by wins. We chose the
+eight-game cutoff after seeing the access failures, so this is an
+exploratory result.
+
+The two games beyond the cutoff ran in parallel. Astra lost access on
+turn 45 of game nine and turn 10 of game ten. Opus won game nine on
+turn 49. It also lost access on turn 24 of game ten, which we stopped
+without a winner. The original schedule and recordings remain intact.
+
+<AgentContext title="Run records and audit">
+
+The first two starts in `opus56-astra62-glm54-expert-2026-12-22`
+stopped during setup when the provider rejected signed thinking blocks
+after the arena shortened an earlier observation. The other eight games
+in that plan never started. The arena then requested summaries and let
+the provider discard blocks tied to a different history.
+
+The fresh run was `opus56-astra62-glm54-expert-2026-12-22-r2`. The audit
+and the competition use rounds 1 through 8 in schedule order. The journal
+audit checked the winner against the engine event, final board and game
+summary. It verified seat assignments, points, timing errors, accepted
+trades and recording hashes. The exhibit contains only competition metadata.
+
+Run `analysis/llm_arena_audit.py` on the saved series with a private
+output path, then generate the exhibit with `analysis/llm_arena_competition.py`.
+Codex ran the games, audited the results and prepared this report.
+
+</AgentContext>

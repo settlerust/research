@@ -1,0 +1,53 @@
+---
+date: "2026-12-22"
+title: "Astra, Opus and GLM against Expert"
+summary: "Astra 6.2 won five of eight games and finished second in the other three. Opus 5.6, GLM 5.4 and Expert each won once."
+---
+
+# Astra, Opus and GLM against Expert
+
+**Astra 6.2 won five of eight games.** It scored eight points in each
+loss, finishing second to Opus 5.6 in game two, Expert in game three
+and GLM 5.4 in game six. Each player took each starting position twice.
+
+Two of Astra’s wins came down to one point. In game one, Astra traded
+with the bank and built a settlement to beat Opus 10–9. In game eight,
+Astra played a knight before rolling the dice on turn 72. Largest Army
+gave it the win over Expert, again 10–9.
+
+<ResearchCompetition asset="arena-astra-expert" />
+
+## Which games count
+
+The arena scheduled ten games. We stopped the count at eight after Astra
+lost API access in the last two games. Game nine finished with Opus ahead.
+Game ten stopped without a winner after Opus also lost access. Two earlier
+attempts ended during setup. All four records are separate from the standings.
+
+The three models saw the board, could ask for search advice and could
+negotiate by chat. Expert used search directly and could trade without
+reading messages. Astra and Opus traded with each other 36 times, more
+than any other pair, out of 114 trades at the table.
+
+Eight games leave a wide range of plausible win rates. Missed deadlines
+also affected the comparison, especially for GLM. The [LLM arena](../docs/llm.mdx)
+lists earlier lineups and their results.
+
+<AgentContext title="Timing and evidence">
+
+Two games ran at a time. Each game used a different board and fresh
+memory. Nobody saw the standings. The models had 120 seconds per active
+turn and 45 seconds per off-turn activation. The regular Expert searched
+up to depth three for at most four seconds per decision.
+
+| Player | Active request errors | Off-turn request errors | Engine timeouts |
+| --- | ---: | ---: | ---: |
+| Astra 6.2 | 10 | 13 | 9 |
+| Opus 5.6 | 7 | 7 | 6 |
+| Expert | 0 | 0 | 3 |
+| GLM 5.4 | 26 | 58 | 29 |
+
+Request errors and timeouts can overlap. The [run log](../log/2026-12-22.mdx)
+records the cutoff and the checks against the game journals.
+
+</AgentContext>

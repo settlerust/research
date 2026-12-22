@@ -1,0 +1,12 @@
+id = "log/astra-expert"
+title = "Astra, Opus and GLM against Expert"
+created = "2026-12-22"
+updated = "2026-12-22"
+status = "complete"
+question = "Which player won most often before any model lost API access?"
+outcome = "Astra 6.2 won five of eight games and finished second in three. Opus 5.6, GLM 5.4 and Expert won one each. Two later games lost model access and fall outside the standings."
+next_step = "Test whether Astra keeps its lead on fresh boards with enough capacity for every player to finish."
+attribution = "Codex ran the standalone arena, audited the original journals and filed the results. The competition lists the exact player models."
+reports = ["reports/astra-expert.mdx"]
+logs = ["log/2026-12-22.mdx"]
+legacy_experiments = []

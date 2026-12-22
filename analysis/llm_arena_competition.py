@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .llm_arena_audit import digest, entrant_key
+    from .llm_arena_audit import ASTRA_SERIES, competition_games, digest, entrant_key, winner_seat
 else:
-    from llm_arena_audit import digest, entrant_key
+    from llm_arena_audit import ASTRA_SERIES, competition_games, digest, entrant_key, winner_seat
 
 MODELS = {
     "deepseek-ai/DeepSeek-V4-Pro-0813": "deepseek",
@@ -16,10 +16,18 @@ MODELS = {
     "claude-opus-5": "opus-5",
     "claude-opus-5-5": "opus-55",
     "claude-sonnet-5": "sonnet-5",
+    "gpt-6.2-astra": "astra-62",
+    "claude-opus-5-6": "opus-56",
+    "zai-org/GLM-5.4": "glm-54",
     "expert-ntuple": "expert",
 }
 
 EXHIBITS = {
+    ASTRA_SERIES: (
+        "2026-12-22",
+        "Each player started twice in each position. The first eight games count. "
+        "Two later games lost model access and are excluded.",
+    ),
     "kimi-glm-deepseek-expert-text-2026-09-17": (
         "2026-09-17",
         "Ten scheduled games on distinct boards with counterbalanced starting positions. "
@@ -59,10 +67,8 @@ def exhibit(series):
                                          nodeBudget=player["nodeBudget"], checkpointSha256=checkpoint)
         participants.append(participant)
     rounds = []
-    for scheduled, recorded in zip(plan["games"], state["games"], strict=True):
+    for scheduled, recorded in competition_games(plan, state):
         game = scheduled["config"]
-        if game["id"] != recorded["id"]:
-            raise ValueError("State does not match frozen schedule")
         seats = [participant_id(p) for p in game["players"]]
         if len(seats) != 4 or dict(zip(seats, game["players"])) != roster:
             raise ValueError("Round does not match the frozen roster")
@@ -78,12 +84,12 @@ def exhibit(series):
             summary = recorded["summary"]
             players = sorted(summary["players"], key=lambda p: p["seat"])
             for seat, (player, planned) in enumerate(zip(players, game["players"], strict=True)):
-                if player["seat"] != seat or player["entrantId"] != entrant_key(planned):
+                if (player["seat"] != seat or player["entrantId"] != entrant_key(planned)
+                        or player["name"] != planned["name"]):
                     raise ValueError("Summary does not match scheduled seats")
-            winners = [p["seat"] for p in players if p["entrantId"] == summary["winner"]]
-            if len(winners) != 1 or summary["status"] != "completed":
+            if summary["status"] != "completed":
                 raise ValueError("A completed game needs one audited engine winner")
-            outcome.update(winnerSeat=winners[0], points=[p["points"] for p in players],
+            outcome.update(winnerSeat=winner_seat(summary), points=[p["points"] for p in players],
                            turns=summary["turn"], durationSeconds=summary["elapsedSeconds"])
         elif status in ("failed", "incomplete"):
             outcome["reason"] = recorded.get("error") or "The game ended without an engine-recorded winner."
