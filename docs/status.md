@@ -12,6 +12,10 @@ protocol pair on twenty boards was inconclusive, so the reference is unchanged.
 
 ## LLMs against Expert
 
+[Astra 6.2 won five of eight games](../reports/astra-expert.mdx) against
+Opus 5.6, GLM 5.4 and Expert. Each opponent won once. Two later games
+fell outside the comparison because players lost API access.
+
 In the [September follow-ups](../reports/arena-cooperation.mdx), the two
 Opus 5.5 seats won six of ten games against two Experts. GLM and Kimi pairs
 won three and four respectively in separate ten-game series that also showed

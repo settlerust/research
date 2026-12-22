@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "kind": "competition",
+  "id": "opus56-astra62-glm54-expert-2026-12-22-r2",
+  "title": "Opus 5.6, Astra 6.2, GLM 5.4 and Expert",
+  "date": "2026-12-22",
+  "caption": "Each player started twice in each position. The first eight games count. Two later games lost model access and are excluded.",
+  "runtimeSha256": "2a5f8cf5455e4c9043c71da89969cbd5bf39be71846e8b514c3b0b0479dfaa9c",
+  "replayBaseUrl": "/replay",
+  "conditions": {
+    "pointsToWin": 10,
+    "turnSeconds": 120,
+    "spectatorSeconds": 45,
+    "spectateEveryTurns": 4,
+    "contextWindowMoves": 20,
+    "contextRecentMoves": 4,
+    "contextMaxChars": 60000,
+    "searchMilliseconds": 500,
+    "maxTurns": 400,
+    "maxRequests": 1800,
+    "maxTokens": 16384,
+    "reasoningEffort": "low",
+    "turnTokenBudget": 50000,
+    "spectatorTokenBudget": 6000,
+    "turnRequestLimit": 24,
+    "concurrency": 2
+  },
+  "participants": [
+    {
+      "id": "astra-62",
+      "name": "Astra 6.2",
+      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "opus-56",
+      "name": "Opus 5.6",
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "glm-54",
+      "name": "GLM 5.4",
+      "model": "zai-org/GLM-5.4",
+      "provider": "baseten",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "expert",
+      "name": "Expert",
+      "model": "expert-ntuple",
+      "provider": "local",
+      "input": "text",
+      "kind": "expert",
+      "search": {
+        "depth": 3,
+        "milliseconds": 4000,
+        "nodeBudget": 1200000,
+        "checkpointSha256": "f8e61e66e0279b0fe67f5f4d6be0ad3ca0a86617e91ed24fe08a34a997b46f0c"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-01",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/1",
+      "seats": [
+        "opus-56",
+        "astra-62",
+        "expert",
+        "glm-54"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 1,
+        "points": [
+          9,
+          10,
+          3,
+          3
+        ],
+        "turns": 54,
+        "durationSeconds": 1897.33
+      },
+      "replay": null
+    },
+    {
+      "number": 2,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-02",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/2",
+      "seats": [
+        "astra-62",
+        "glm-54",
+        "opus-56",
+        "expert"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 2,
+        "points": [
+          8,
+          5,
+          10,
+          5
+        ],
+        "turns": 67,
+        "durationSeconds": 2180.145
+      },
+      "replay": null
+    },
+    {
+      "number": 3,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-03",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/3",
+      "seats": [
+        "astra-62",
+        "opus-56",
+        "glm-54",
+        "expert"
+      ],
+      "openingOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "turnOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          8,
+          7,
+          6,
+          10
+        ],
+        "turns": 62,
+        "durationSeconds": 2196.923
+      },
+      "replay": null
+    },
+    {
+      "number": 4,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-04",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/4",
+      "seats": [
+        "astra-62",
+        "expert",
+        "opus-56",
+        "glm-54"
+      ],
+      "openingOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "turnOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          3,
+          6,
+          2
+        ],
+        "turns": 48,
+        "durationSeconds": 1928.091
+      },
+      "replay": null
+    },
+    {
+      "number": 5,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-05",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/5",
+      "seats": [
+        "expert",
+        "glm-54",
+        "opus-56",
+        "astra-62"
+      ],
+      "openingOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "turnOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          6,
+          4,
+          7,
+          10
+        ],
+        "turns": 58,
+        "durationSeconds": 2478.113
+      },
+      "replay": null
+    },
+    {
+      "number": 6,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-06",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/6",
+      "seats": [
+        "glm-54",
+        "opus-56",
+        "expert",
+        "astra-62"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          7,
+          6,
+          8
+        ],
+        "turns": 54,
+        "durationSeconds": 1908.337
+      },
+      "replay": null
+    },
+    {
+      "number": 7,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-07",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/7",
+      "seats": [
+        "astra-62",
+        "opus-56",
+        "glm-54",
+        "expert"
+      ],
+      "openingOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "turnOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          5,
+          5,
+          4
+        ],
+        "turns": 63,
+        "durationSeconds": 2256.706
+      },
+      "replay": null
+    },
+    {
+      "number": 8,
+      "gameId": "opus56-astra62-glm54-expert-2026-12-22-r2-08",
+      "seed": "opus56-astra62-glm54-expert-2026-12-22-r2/board/8",
+      "seats": [
+        "expert",
+        "opus-56",
+        "glm-54",
+        "astra-62"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          9,
+          7,
+          8,
+          10
+        ],
+        "turns": 72,
+        "durationSeconds": 2406.885
+      },
+      "replay": null
+    }
+  ]
+}

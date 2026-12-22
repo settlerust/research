@@ -11,6 +11,10 @@ plan, trade, and act under uncertainty. The project is
 
 ## Language models at the table
 
+Astra 6.2 [won five of eight games](reports/astra-expert.mdx) against
+Opus 5.6, GLM 5.4 and Expert. It finished second in the other three.
+In the last game, a knight gave Astra Largest Army and a 10–9 win over Expert.
+
 In the [LLM arena](docs/llm.mdx), two Opus 5.5 players traded with each other
 44 times in ten games against two Experts. Opus A won four games and Opus B
 won two. Against two Experts in separate ten-game series, the GLM pair won
