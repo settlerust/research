@@ -48,7 +48,17 @@ def participant_id(player):
     return player.get("entrantId") or MODELS[player["model"]]
 
 
-def exhibit(series):
+def verified_replay(viewer, public, source_hash):
+    """Check a later export without changing the original arena plan or results."""
+    viewer_hash = digest(viewer)
+    if viewer_hash == source_hash:
+        raise ValueError("Refusing to publish a full research archive as a viewer copy")
+    if digest(public) != viewer_hash:
+        raise ValueError("Published replay differs from the compact viewer copy")
+    return dict(sha256=viewer_hash, bytes=public.stat().st_size)
+
+
+def exhibit(series, replay_directory=None):
     plan = json.loads((series / "plan.json").read_text())
     date, caption = EXHIBITS[plan["id"]]
     state = json.loads((series / "state.json").read_text())
@@ -105,6 +115,9 @@ def exhibit(series):
             if len(public_bytes) != recorded["replayBytes"]:
                 raise ValueError("Published replay size changed")
             replay = dict(sha256=public_hash, bytes=len(public_bytes))
+        elif replay_directory is not None and status == "completed":
+            replay = verified_replay(series / (game["id"] + ".viewer.parquet"),
+                                     replay_directory / source.name, recorded["parquetSha256"])
         rounds.append(dict(number=scheduled["ordinal"], gameId=game["id"], seed=game["seed"],
                            seats=seats,
                            openingOrder=scheduled["turnOrder"], turnOrder=scheduled["turnOrder"],
@@ -127,8 +140,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("series", type=Path)
     parser.add_argument("asset", type=Path)
+    parser.add_argument("--replays", type=Path,
+                        help="Verify later exports against the compact viewer files in the series directory")
     args = parser.parse_args()
-    value = exhibit(args.series.resolve())
+    value = exhibit(args.series.resolve(), args.replays)
     temporary = args.asset.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2) + "\n")
     temporary.replace(args.asset)

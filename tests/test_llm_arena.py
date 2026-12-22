@@ -2,9 +2,10 @@ import json
 import unittest
 from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from analysis.llm_arena_audit import ASTRA_SERIES, competition_games, entrant_key, winner_seat
-from analysis.llm_arena_competition import participant_id
+from analysis.llm_arena_audit import ASTRA_SERIES, competition_games, digest, entrant_key, winner_seat
+from analysis.llm_arena_competition import participant_id, verified_replay
 
 
 ASSETS = Path(__file__).resolve().parents[1] / "content" / "assets"
@@ -42,9 +43,22 @@ class ArenaExhibitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             competition_games(plan, state)
 
+    def test_later_publication_requires_a_matching_compact_file(self):
+        with TemporaryDirectory() as directory:
+            viewer = Path(directory) / "game.viewer.parquet"
+            public = Path(directory) / "game.parquet"
+            viewer.write_bytes(b"viewer")
+            public.write_bytes(viewer.read_bytes())
+            self.assertEqual(verified_replay(viewer, public, "0" * 64), dict(sha256=digest(viewer), bytes=6))
+            with self.assertRaises(ValueError):
+                verified_replay(viewer, public, digest(viewer))
+            public.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                verified_replay(viewer, public, "0" * 64)
+
     def test_recorded_winners_follow_the_board_seats_and_publication_status(self):
         for asset, expected, published in (
-            ("arena-astra-expert", {"astra-62": 5, "opus-56": 1, "glm-54": 1, "expert": 1}, False),
+            ("arena-astra-expert", {"astra-62": 5, "opus-56": 1, "glm-54": 1, "expert": 1}, True),
             ("arena-opus-pair", {"opus-55-a": 4, "opus-55-b": 2, "expert-a": 2, "expert-b": 2}, False),
             ("arena-anthropic-alliances", {"opus-5": 5, "expert": 3, "opus-55": 2, "sonnet-5": 0}, False),
             ("llm-arena-expert-competition", {"glm": 6, "deepseek": 2, "kimi": 1, "expert": 1}, True),
@@ -61,5 +75,8 @@ class ArenaExhibitTests(unittest.TestCase):
                     self.assertCountEqual(game["seats"], expected.keys())
                     self.assertEqual(game["outcome"]["status"], "completed")
                     self.assertEqual(game["replay"] is not None, published)
+                    if published:
+                        self.assertRegex(game["replay"]["sha256"], r"^[0-9a-f]{64}$")
+                        self.assertGreater(game["replay"]["bytes"], 0)
                     wins[game["seats"][game["outcome"]["winnerSeat"]]] += 1
                 self.assertEqual(wins, Counter(expected))
