@@ -100,7 +100,10 @@
         "turns": 54,
         "durationSeconds": 1897.33
       },
-      "replay": null
+      "replay": {
+        "sha256": "3018d02d7795a351066edd294b898da57f685138f2b2e53a6b800aa046dfe5d4",
+        "bytes": 2615030
+      }
     },
     {
       "number": 2,
@@ -136,7 +139,10 @@
         "turns": 67,
         "durationSeconds": 2180.145
       },
-      "replay": null
+      "replay": {
+        "sha256": "f09ac782db76624397a4845af1a8a07f2b4560166e37a8952947851ad1e212de",
+        "bytes": 2935689
+      }
     },
     {
       "number": 3,
@@ -172,7 +178,10 @@
         "turns": 62,
         "durationSeconds": 2196.923
       },
-      "replay": null
+      "replay": {
+        "sha256": "d2de76f8314af18e8b7c6450093ae1f59fbfc6d9b6b0b3eac162934d74d49dff",
+        "bytes": 1330700
+      }
     },
     {
       "number": 4,
@@ -208,7 +217,10 @@
         "turns": 48,
         "durationSeconds": 1928.091
       },
-      "replay": null
+      "replay": {
+        "sha256": "b4340e7b6372bc5f1448a98057b8aad56fd94ce8d060b08cb6e05ac6d696230f",
+        "bytes": 1333074
+      }
     },
     {
       "number": 5,
@@ -244,7 +256,10 @@
         "turns": 58,
         "durationSeconds": 2478.113
       },
-      "replay": null
+      "replay": {
+        "sha256": "bfbf511ce18abe53860b7b0b63ad179af7d526f4f71665a3cc6b850656f535fa",
+        "bytes": 2204832
+      }
     },
     {
       "number": 6,
@@ -280,7 +295,10 @@
         "turns": 54,
         "durationSeconds": 1908.337
       },
-      "replay": null
+      "replay": {
+        "sha256": "23897a1539f3d5b9634c5907adfa8b8a1986dd46bb5fa7abd7fbca79bc1c0699",
+        "bytes": 1799455
+      }
     },
     {
       "number": 7,
@@ -316,7 +334,10 @@
         "turns": 63,
         "durationSeconds": 2256.706
       },
-      "replay": null
+      "replay": {
+        "sha256": "4797fcec33bc4cbc5b86dde43cc92541dc8a7a22726681d7e5faafe5a8faac1f",
+        "bytes": 2093186
+      }
     },
     {
       "number": 8,
@@ -352,7 +373,10 @@
         "turns": 72,
         "durationSeconds": 2406.885
       },
-      "replay": null
+      "replay": {
+        "sha256": "ec8ffd9f91aca989052518339a7eb871e7997643ead90556805d9170ec7ad07f",
+        "bytes": 2316780
+      }
     }
   ]
 }
