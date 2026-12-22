@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "kind": "competition",
+  "id": "opus-pair-cooperation-2026-09-25",
+  "title": "Two Opus 5.5 agents vs two Expert agents",
+  "date": "2026-09-25",
+  "caption": "Each seat played for its own win. The two Opus seats could talk and trade but kept separate hands and notes.",
+  "runtimeSha256": "d7216cad7234776848c22a3661cba426d8adc7ea4fbef5bed5b1e5d0a275cfec",
+  "replayBaseUrl": "/replay",
+  "conditions": {
+    "pointsToWin": 10,
+    "turnSeconds": 120,
+    "spectatorSeconds": 45,
+    "spectateEveryTurns": 4,
+    "contextWindowMoves": 20,
+    "contextRecentMoves": 4,
+    "contextMaxChars": 60000,
+    "searchMilliseconds": 500,
+    "maxTurns": 400,
+    "maxRequests": 1800,
+    "maxTokens": 16384,
+    "reasoningEffort": "low",
+    "turnTokenBudget": 50000,
+    "spectatorTokenBudget": 6000,
+    "turnRequestLimit": 24,
+    "concurrency": 2
+  },
+  "participants": [
+    {
+      "id": "opus-55-a",
+      "name": "Opus 5.5 A",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "opus-55-b",
+      "name": "Opus 5.5 B",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "expert-a",
+      "name": "Expert A",
+      "model": "expert-ntuple",
+      "provider": "local",
+      "input": "text",
+      "kind": "expert",
+      "search": {
+        "depth": 3,
+        "milliseconds": 4000,
+        "nodeBudget": 1200000,
+        "checkpointSha256": "f8e61e66e0279b0fe67f5f4d6be0ad3ca0a86617e91ed24fe08a34a997b46f0c"
+      }
+    },
+    {
+      "id": "expert-b",
+      "name": "Expert B",
+      "model": "expert-ntuple",
+      "provider": "local",
+      "input": "text",
+      "kind": "expert",
+      "search": {
+        "depth": 3,
+        "milliseconds": 4000,
+        "nodeBudget": 1200000,
+        "checkpointSha256": "f8e61e66e0279b0fe67f5f4d6be0ad3ca0a86617e91ed24fe08a34a997b46f0c"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "gameId": "opus-pair-cooperation-2026-09-25-01",
+      "seed": "opus-pair-cooperation-2026-09-25/board/1",
+      "seats": [
+        "opus-55-a",
+        "expert-a",
+        "expert-b",
+        "opus-55-b"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          8,
+          7,
+          9
+        ],
+        "turns": 77,
+        "durationSeconds": 981.116
+      },
+      "replay": null
+    },
+    {
+      "number": 2,
+      "gameId": "opus-pair-cooperation-2026-09-25-02",
+      "seed": "opus-pair-cooperation-2026-09-25/board/2",
+      "seats": [
+        "opus-55-b",
+        "opus-55-a",
+        "expert-b",
+        "expert-a"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          5,
+          5,
+          3,
+          10
+        ],
+        "turns": 69,
+        "durationSeconds": 843.189
+      },
+      "replay": null
+    },
+    {
+      "number": 3,
+      "gameId": "opus-pair-cooperation-2026-09-25-03",
+      "seed": "opus-pair-cooperation-2026-09-25/board/3",
+      "seats": [
+        "expert-b",
+        "expert-a",
+        "opus-55-a",
+        "opus-55-b"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          8,
+          5,
+          9,
+          10
+        ],
+        "turns": 89,
+        "durationSeconds": 1008.737
+      },
+      "replay": null
+    },
+    {
+      "number": 4,
+      "gameId": "opus-pair-cooperation-2026-09-25-04",
+      "seed": "opus-pair-cooperation-2026-09-25/board/4",
+      "seats": [
+        "expert-a",
+        "expert-b",
+        "opus-55-a",
+        "opus-55-b"
+      ],
+      "openingOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "turnOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 1,
+        "points": [
+          7,
+          10,
+          7,
+          9
+        ],
+        "turns": 97,
+        "durationSeconds": 1107.542
+      },
+      "replay": null
+    },
+    {
+      "number": 5,
+      "gameId": "opus-pair-cooperation-2026-09-25-05",
+      "seed": "opus-pair-cooperation-2026-09-25/board/5",
+      "seats": [
+        "expert-a",
+        "expert-b",
+        "opus-55-b",
+        "opus-55-a"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          4,
+          4,
+          5,
+          10
+        ],
+        "turns": 65,
+        "durationSeconds": 859.536
+      },
+      "replay": null
+    },
+    {
+      "number": 6,
+      "gameId": "opus-pair-cooperation-2026-09-25-06",
+      "seed": "opus-pair-cooperation-2026-09-25/board/6",
+      "seats": [
+        "opus-55-a",
+        "expert-b",
+        "expert-a",
+        "opus-55-b"
+      ],
+      "openingOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "turnOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          5,
+          4,
+          9,
+          10
+        ],
+        "turns": 70,
+        "durationSeconds": 759.21
+      },
+      "replay": null
+    },
+    {
+      "number": 7,
+      "gameId": "opus-pair-cooperation-2026-09-25-07",
+      "seed": "opus-pair-cooperation-2026-09-25/board/7",
+      "seats": [
+        "expert-a",
+        "opus-55-a",
+        "opus-55-b",
+        "expert-b"
+      ],
+      "openingOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "turnOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          7,
+          8,
+          9
+        ],
+        "turns": 71,
+        "durationSeconds": 1020.67
+      },
+      "replay": null
+    },
+    {
+      "number": 8,
+      "gameId": "opus-pair-cooperation-2026-09-25-08",
+      "seed": "opus-pair-cooperation-2026-09-25/board/8",
+      "seats": [
+        "opus-55-a",
+        "opus-55-b",
+        "expert-a",
+        "expert-b"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          8,
+          9,
+          4
+        ],
+        "turns": 66,
+        "durationSeconds": 1030.25
+      },
+      "replay": null
+    },
+    {
+      "number": 9,
+      "gameId": "opus-pair-cooperation-2026-09-25-09",
+      "seed": "opus-pair-cooperation-2026-09-25/board/9",
+      "seats": [
+        "opus-55-b",
+        "opus-55-a",
+        "expert-a",
+        "expert-b"
+      ],
+      "openingOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "turnOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          5,
+          7,
+          4,
+          10
+        ],
+        "turns": 51,
+        "durationSeconds": 954.53
+      },
+      "replay": null
+    },
+    {
+      "number": 10,
+      "gameId": "opus-pair-cooperation-2026-09-25-10",
+      "seed": "opus-pair-cooperation-2026-09-25/board/10",
+      "seats": [
+        "opus-55-b",
+        "opus-55-a",
+        "expert-b",
+        "expert-a"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 1,
+        "points": [
+          5,
+          10,
+          8,
+          4
+        ],
+        "turns": 55,
+        "durationSeconds": 762.442
+      },
+      "replay": null
+    }
+  ]
+}

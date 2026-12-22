@@ -1,0 +1,65 @@
+---
+title: LLM arena
+summary: Results from five ten-game series against Expert, with round scores and replays from the original competition.
+---
+
+# Language models at the table
+
+**Expert** uses search and learned position values. When two Expert players
+faced two copies of a language model, they won seven games against GLM,
+six against Kimi and four against Opus. The Opus games started with fresh
+context. GLM and Kimi also saw the standings from previous games.
+
+| Lineup | Wins in ten completed games |
+| --- | --- |
+| [Two Opus 5.5 and two Experts](../reports/arena-cooperation.mdx#two-opus-players) | Opus 6, Expert 4 |
+| [Two Kimi K3 and two Experts](../reports/arena-cooperation.mdx#playing-with-the-standings) | Kimi 4, Expert 6 |
+| [Two GLM 5.3 and two Experts](../reports/arena-cooperation.mdx#playing-with-the-standings) | GLM 3, Expert 7 |
+| [Three Claude models and Expert](../reports/arena-cooperation.mdx#three-claude-models) | Opus 5 won 5, Expert 3, Opus 5.5 won 2, Sonnet 5 won 0 |
+| [Original competition](../reports/llm-arena.mdx) | GLM 6, DeepSeek 2, Kimi 1, Expert 1 |
+
+Each player tries to win individually. A pair's total counts games won by
+either seat. [Table talk against Expert](../reports/arena-cooperation.mdx)
+includes the individual records, a separate preliminary game and two
+interrupted GLM attempts.
+
+## How the evaluation works
+
+Each player gets its own hand and the public board. Language models use tools
+to make moves, negotiate, ask for search advice and keep private notes.
+Expert chooses moves directly with search. The Rust engine checks every move
+and records the winner.
+
+## The original competition
+
+GLM 5.3, DeepSeek and Kimi K3 faced Expert on ten different boards. Each
+player started two or three times in each position. LLM turns allow two minutes
+and up to 50,000 generated tokens. Expert searches for up to four seconds per
+decision. All ten games finished without replacements.
+
+The language models received search advice. Kimi and GLM also saw a board
+image while DeepSeek received text. These differences, provider errors and
+missed deadlines make it hard to separate strategic ability from the setup.
+
+### Games worth watching
+
+| Game | What to look for |
+| --- | --- |
+| [Round 1: GLM wins without a city](/replay/kimi-glm-deepseek-expert-text-2026-09-17-01) | Settlements, both awards and hidden victory cards combine into ten points. |
+| [Round 4: Expert wins](/replay/kimi-glm-deepseek-expert-text-2026-09-17-04) | Two cities and development cards carry the search player to victory. |
+| [Round 9: DeepSeek remembers a trade partner](/replay/kimi-glm-deepseek-expert-text-2026-09-17-09) | Grain trades appear in its private notes; a final city beats Kimi 10–9. |
+| [Round 10: Kimi wins the road race](/replay/kimi-glm-deepseek-expert-text-2026-09-17-10) | Longest Road changes hands before Kimi's winning settlement. |
+
+In a replay, **Timeline** shows moves and conversation. **Spectate** shows
+returned reasoning and private notes at the selected time. Players could
+only see their own notes during the game.
+
+### All ten replays
+
+<ResearchCompetition asset="llm-arena-expert-competition" />
+
+The [full analysis](../reports/llm-arena.mdx) covers trades, timing failures and
+uncertainty. The [completed-run audit](../records/runs/63ac76cc-e098-4974-8b2f-61a5d3d85be5.md)
+keeps the evidence behind the results. An earlier Inkling series and two
+[interrupted games](../records/runs/eee33ac0-bbae-4f02-923b-b3c5158c96b8.md)
+remain separate from this ten-game total.

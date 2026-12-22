@@ -4,22 +4,54 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+if __package__:
+    from .llm_arena_audit import digest, entrant_key
+else:
+    from llm_arena_audit import digest, entrant_key
+
 MODELS = {
     "deepseek-ai/DeepSeek-V4-Pro-0813": "deepseek",
     "moonshotai/Kimi-K3": "kimi",
     "zai-org/GLM-5.3": "glm",
+    "claude-opus-5": "opus-5",
+    "claude-opus-5-5": "opus-55",
+    "claude-sonnet-5": "sonnet-5",
     "expert-ntuple": "expert",
 }
+
+EXHIBITS = {
+    "kimi-glm-deepseek-expert-text-2026-09-17": (
+        "2026-09-17",
+        "Ten scheduled games on distinct boards with counterbalanced starting positions. "
+        "Expert uses learned n-tuple expectimax; the other three players use the same LLM harness.",
+    ),
+    "anthropic-alliances-2026-09-25": (
+        "2026-09-25",
+        "Three language models played ten boards against Expert with fresh memory and no standings from earlier games.",
+    ),
+    "opus-pair-cooperation-2026-09-25": (
+        "2026-09-25",
+        "Each seat played for its own win. The two Opus seats could talk and trade but kept separate hands and notes.",
+    ),
+}
+
+
+def participant_id(player):
+    return player.get("entrantId") or MODELS[player["model"]]
 
 
 def exhibit(series):
     plan = json.loads((series / "plan.json").read_text())
+    date, caption = EXHIBITS[plan["id"]]
     state = json.loads((series / "state.json").read_text())
     config = plan["games"][0]["config"]
+    roster = {participant_id(p): p for p in config["players"]}
+    if len(roster) != 4:
+        raise ValueError("Repeated models need distinct entrant IDs")
     checkpoint = json.loads((series / "runtime/vendor/manifest.json").read_text())["model"]["rawSha256"]
     participants = []
-    for player in sorted(config["players"], key=lambda p: list(MODELS).index(p["model"])):
-        participant = dict(id=MODELS[player["model"]], name=player["name"], model=player["model"],
+    for player in sorted(config["players"], key=lambda p: (list(MODELS).index(p["model"]), participant_id(p))):
+        participant = dict(id=participant_id(player), name=player["name"], model=player["model"],
                            provider=player.get("provider", "local"), input="text-and-image" if player["vision"] else "text",
                            kind=player["kind"])
         if player["kind"] == "expert":
@@ -31,12 +63,24 @@ def exhibit(series):
         game = scheduled["config"]
         if game["id"] != recorded["id"]:
             raise ValueError("State does not match frozen schedule")
+        seats = [participant_id(p) for p in game["players"]]
+        if len(seats) != 4 or dict(zip(seats, game["players"])) != roster:
+            raise ValueError("Round does not match the frozen roster")
+        if any(game[k] != v for k, v in config.items() if k not in {"id", "seed", "players"}):
+            raise ValueError("Round conditions changed")
         status = recorded["status"]
         outcome = {"status": status}
+        source = series / (game["id"] + ".parquet")
+        if status == "completed" or recorded.get("published"):
+            if digest(source) != recorded["parquetSha256"]:
+                raise ValueError("Recording hash disagrees with the audited source")
         if status == "completed":
             summary = recorded["summary"]
             players = sorted(summary["players"], key=lambda p: p["seat"])
-            winners = [p["seat"] for p in players if p.get("entrantId", p["model"]) == summary["winner"]]
+            for seat, (player, planned) in enumerate(zip(players, game["players"], strict=True)):
+                if player["seat"] != seat or player["entrantId"] != entrant_key(planned):
+                    raise ValueError("Summary does not match scheduled seats")
+            winners = [p["seat"] for p in players if p["entrantId"] == summary["winner"]]
             if len(winners) != 1 or summary["status"] != "completed":
                 raise ValueError("A completed game needs one audited engine winner")
             outcome.update(winnerSeat=winners[0], points=[p["points"] for p in players],
@@ -47,18 +91,16 @@ def exhibit(series):
             raise ValueError("Unexpected match status")
         replay = None
         if recorded.get("published"):
-            source = series / (game["id"] + ".parquet")
             public = Path(plan["publishDirectory"]) / source.name
-            source_hash = sha256(source.read_bytes()).hexdigest()
             public_bytes = public.read_bytes()
             public_hash = sha256(public_bytes).hexdigest()
-            if source_hash != recorded["parquetSha256"] or public_hash != recorded["replaySha256"]:
-                raise ValueError("Replay hash disagrees with the audited source or published projection")
+            if public_hash != recorded["replaySha256"]:
+                raise ValueError("Replay hash disagrees with the published projection")
             if len(public_bytes) != recorded["replayBytes"]:
                 raise ValueError("Published replay size changed")
             replay = dict(sha256=public_hash, bytes=len(public_bytes))
         rounds.append(dict(number=scheduled["ordinal"], gameId=game["id"], seed=game["seed"],
-                           seats=[MODELS[p["model"]] for p in game["players"]],
+                           seats=seats,
                            openingOrder=scheduled["turnOrder"], turnOrder=scheduled["turnOrder"],
                            outcome=outcome, replay=replay))
     conditions = {name: config[key] for name, key in {
@@ -70,8 +112,7 @@ def exhibit(series):
         "spectatorTokenBudget": "spectatorTokenBudget", "turnRequestLimit": "turnRequestLimit",
     }.items()}
     conditions["concurrency"] = plan["concurrency"]
-    return dict(schema=1, kind="competition", id=plan["id"], title=config["title"], date="2026-09-17",
-                caption="Ten scheduled games on distinct boards with counterbalanced starting positions. Expert uses learned n-tuple expectimax; the other three players use the same LLM harness.",
+    return dict(schema=1, kind="competition", id=plan["id"], title=config["title"], date=date, caption=caption,
                 runtimeSha256=plan["runtimeHash"], replayBaseUrl="/replay", conditions=conditions,
                 participants=participants, rounds=rounds)
 

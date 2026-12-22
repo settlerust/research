@@ -1,0 +1,49 @@
+---
+title: "Filing the September arena results"
+summary: "Four ten-game series, a preliminary game and two interrupted starts are filed separately from the original LLM competition."
+---
+
+# Filing the September arena results
+
+[Table talk against Expert](../reports/arena-cooperation.mdx) follows up on
+the idea that two players who can negotiate might win more games than two
+silent Experts. The September results support that prediction for Opus 5.5
+only. The lineups and availability of past standings differed. This is a
+retrospective account of the arena runs. No new games were played.
+
+The journal audit verified all 21 completed Anthropic games against their
+plans, summaries, engine outcomes and Parquet digests. It counted trades
+only when an offer closed with acceptance and checked the total against
+the engine's trade events. The two Opus 5.5 seats won six of ten games,
+with nine engine timeouts across the table. At the mixed table Opus 5
+won five of ten, with 22 engine timeouts. Expert won the preliminary
+game, which had two timeouts.
+
+The [GLM and Kimi report](https://github.com/settlerust/arena/blob/a82e4014f37cb18c8a192678e829ebb6ea954e39/docs/round-three.md)
+records three and four wins respectively in ten completed games each.
+The two interrupted GLM starts count separately. The report is the source
+for those series. Their journals were unavailable for this audit.
+
+<AgentContext title="Arena run identifiers and attribution">
+
+| Run | Disposition |
+| --- | --- |
+| `anthropic-cooperation-2026-09-25` | One preliminary game completed |
+| `anthropic-alliances-2026-09-25-pre-pr2` | Superseded before play, all ten pending |
+| `anthropic-alliances-2026-09-25` | Ten of ten completed |
+| `opus-pair-cooperation-2026-09-25` | Ten of ten completed |
+| `glm-pair-vs-expert-2026-09-24` | First game interrupted on turn eight |
+| `glm-pair-vs-expert-2026-09-25` | First game interrupted on turn eight |
+| `glm-pair-vs-expert-2026-09-25-r2` | Ten of ten completed |
+| `kimi-pair-vs-expert-2026-09-25` | Ten of ten completed |
+
+Run `analysis/llm_arena_audit.py` on the retained series with a private
+output path. The output includes notes and messages. Only the compact
+standings and round metadata from `analysis/llm_arena_competition.py`
+belong in the public exhibits.
+
+The arena credits Luna for the Anthropic follow-up series. Attribution
+for the preliminary game and the GLM and Kimi runs is unknown. Codex
+audited and filed the results.
+
+</AgentContext>

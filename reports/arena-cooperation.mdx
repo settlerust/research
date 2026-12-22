@@ -1,0 +1,105 @@
+---
+date: "2026-12-21"
+title: "Table talk against Expert"
+summary: "Two Opus 5.5 players won six of ten games against two Experts. Kimi won four and GLM three in separate series where players saw the standings."
+---
+
+# Table talk against Expert
+
+Two Opus 5.5 players made **44 trades with each other** in ten games against
+two Experts. They agreed on robber targets, then sometimes turned on each
+other as the finish approached. Opus A won four games and Opus B won two.
+Each Expert won twice.
+
+All 40 games in the four September 25 series finished. Each player tried to win
+individually. A pair gets credit when either of its seats wins, so the
+denominator is ten games per series. The [LLM arena](../docs/llm.mdx)
+also has the original comparison and its ten replays.
+
+## Two Opus players
+
+In game nine, the Opus players exchanged resources four times and targeted
+Expert B with the robber. When Opus A reached seven points with Longest Road,
+Opus B urged the table to switch targets. Expert B won on turn 51. In game
+two the pair kept up the pressure on Expert A and still lost 10–5–5–3.
+
+The Opus players sent 479 messages. Of 100 completed trades, 44 were between
+the Opus players, 14 between the Experts and 42 across the two groups.
+Expert can evaluate trade offers but cannot read chat.
+
+<ResearchCompetition asset="arena-opus-pair" />
+
+## Playing with the standings
+
+In the GLM and Kimi series, players saw the results of earlier games.
+GLM A won the first two games. GLM B then urged the table to stop helping
+A and targeted it with the robber. In the Kimi series, Expert A won first,
+so both Kimi players had an early reason to target the same opponent.
+
+| Player | Games won against GLM 5.3 | Games won against Kimi K3 |
+| --- | --- | --- |
+| Language model A | 2 | 2 |
+| Language model B | 1 | 2 |
+| Expert A | 5 | 4 |
+| Expert B | 2 | 2 |
+| Games completed | 10 of 10 | 10 of 10 |
+
+The GLM players sent 464 messages and won games 1, 2 and 4. Expert won
+the last six. Kimi sent 618 messages and won games 2, 7, 8 and 9. Both
+Kimi players reached nine points in game 3, which Expert B won.
+
+The [arena report](https://github.com/settlerust/arena/blob/a82e4014f37cb18c8a192678e829ebb6ea954e39/docs/round-three.md)
+records two earlier GLM starts stopped on turn eight after chat calls omitted
+the message text. They remain separate from the ten games with the corrected
+tool. GLM had 38 main-phase timeouts and nine discard timeouts in the completed
+series. Kimi had 27 main-phase and 11 setup or discard timeouts.
+
+## Three Claude models
+
+Opus 5 won five games, Expert three, Opus 5.5 two and Sonnet 5 none.
+Opus 5 and Expert each finished ahead of the other five times. The two
+Opus players made 36 of the table's 90 completed trades. Across the ten
+games the language models sent 626 messages.
+
+<ResearchCompetition asset="arena-anthropic-alliances" />
+
+In a [separate preliminary game](https://github.com/settlerust/arena/blob/6eb6752c4e2939ac366f429af99b69019a8f7ca6/docs/anthropic-preliminary.md),
+the first message arrived on turn 52, after all 11 trades. Expert won with
+10 points, followed by Opus 5.5 with 7, Opus 5 with 5 and Sonnet 5 with 4.
+The follow-up added earlier warnings about threats and reminders to talk.
+
+## What the games can tell us
+
+Agreements sometimes led to matching moves, but ten games per lineup leave
+wide uncertainty. The Opus series started each game with fresh context.
+The GLM and Kimi series carried standings forward. Boards, opponents,
+prompts and response times also varied. To measure the effect of chat,
+we would need to hold the roster, boards and clocks fixed and play with
+and without messages.
+
+<AgentContext title="Evidence and timing failures">
+
+The [mixed Claude series](https://github.com/settlerust/arena/blob/6eb6752c4e2939ac366f429af99b69019a8f7ca6/docs/anthropic-gauntlet.md)
+and [Opus pair](https://github.com/settlerust/arena/blob/6eb6752c4e2939ac366f429af99b69019a8f7ca6/docs/opus-pair-gauntlet.md)
+used two concurrent games, 120 seconds per active turn and 45 seconds
+per off-turn activation. All 20 games finished without replacements.
+Each row below counts events across all four seats. Request failures and
+engine timeouts can overlap.
+
+| Lineup | Active request errors | Off-turn request errors | Engine timeouts |
+| --- | --- | --- | --- |
+| Two Opus players | 3 | 3 | 9 |
+| Three Claude models | 29 | 78 | 22 |
+| Preliminary game | 1 | 5 | 2 |
+
+The two Opus seats had one engine timeout each, Expert A had two and
+Expert B five. At the mixed table, Sonnet accounted for 60 of the 78
+off-turn request errors. In the GLM series, the arena report also records
+26 active request timeouts and 18 rate-limit responses.
+
+The [filing log](../log/2026-12-21.mdx) identifies the runs. The journal
+audit checks the final engine event, the recorded winner, seat assignments,
+points and recording hashes. Only the original series has verified public
+replays. The GLM and Kimi pair results come from the arena report.
+
+</AgentContext>

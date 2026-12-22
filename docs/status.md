@@ -12,6 +12,13 @@ protocol pair on twenty boards was inconclusive, so the reference is unchanged.
 
 ## LLMs against Expert
 
+In the [September follow-ups](../reports/arena-cooperation.mdx), the two
+Opus 5.5 seats won six of ten games against two Experts. GLM and Kimi pairs
+won three and four respectively in separate ten-game series that also showed
+past standings. Opus 5 led a different lineup with five wins in ten games.
+Different boards, prompts and timeouts leave the effect of chat unresolved.
+The [LLM arena](llm.mdx) lists the lineups and original replays.
+
 The [LLM arena competition](../reports/llm-arena.mdx) completed all ten registered
 games: GLM won six, DeepSeek two, Kimi one and learned expectimax one. GLM won
 a majority; GLM and DeepSeek meet the registered descriptive rule of winning

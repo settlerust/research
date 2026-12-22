@@ -12,6 +12,14 @@ from pathlib import Path
 from statistics import median
 
 
+def entrant_key(player):
+    """Match the arena's instance keys, including the original Baseten format."""
+    if player.get("entrantId"):
+        return "seat:" + player["entrantId"]
+    provider = "expert" if player["kind"] == "expert" else player["provider"]
+    return player["model"] if provider == "baseten" else f"{provider}:{player['model']}"
+
+
 def digest(path):
     with path.open("rb") as stream:
         value = sha256()
@@ -41,9 +49,11 @@ def audit(series):
         config, expected = schedule["config"], recorded["summary"]
         game_id = config["id"]
         assert recorded["id"] == game_id and recorded["status"] == "completed"
+        assert expected == json.loads((series / f"{game_id}.summary.json").read_text())
         names = [player["name"] for player in config["players"]]
         counters = [Counter() for _ in names]
         requests, offers, closures = {}, {}, Counter()
+        trade_pairs = Counter()
         result, view, won, traded, elapsed, last_version = None, None, [], 0, 0, -1
         result_sequence = None
         for count, line in enumerate((series / f"{game_id}.journal.jsonl").open()):
@@ -113,6 +123,8 @@ def audit(series):
                         closures[event["reason"]] += 1
                         if event["reason"] == "accepted":
                             offer = offers[event["offer_id"]]
+                            pair = sorted((names[offer["from"]], names[event["winner"]]))
+                            trade_pairs[" / ".join(pair)] += 1
                             counters[offer["from"]]["acceptedOffers"] += 1
                             counters[event["winner"]]["offersAcceptedFromOthers"] += 1
                     elif event["type"] == "rule":
@@ -130,10 +142,12 @@ def audit(series):
         assert result["players"] == view["game"]["players"]
         assert len(offers) == sum(closures.values()) and traded == closures["accepted"]
         assert result["turn"] == expected["turn"] and count + 1 == expected["events"]
-        assert ("expert:" if config["players"][winner]["kind"] == "expert" else "") + config["players"][winner]["model"] == expected["winner"]
+        assert entrant_key(config["players"][winner]) == expected["winner"]
         points = [player["points"] for player in result["players"]]
         for player in expected["players"]:
             seat = player["seat"]
+            assert player["entrantId"] == entrant_key(config["players"][seat])
+            assert player["name"] == names[seat]
             assert player["points"] == points[seat]
             assert player["startingPosition"] == schedule["turnOrder"].index(seat) + 1
             place = 1 if seat == winner else 2 + sum(points[other] > points[seat] for other in range(4) if other != winner) + (sum(points[other] == points[seat] for other in range(4) if other != winner) - 1) / 2
@@ -143,7 +157,10 @@ def audit(series):
             counters[seat].update(games=1, wins=int(seat == winner), points=points[seat], place=place)
             counters[seat][f"startingPosition:{player['startingPosition']}"] += 1
             totals[names[seat]].update(counters[seat])
-        for suffix in ["journal.jsonl", "parquet", "viewer.parquet", "summary.json"]:
+        suffixes = ["journal.jsonl", "parquet", "summary.json"]
+        if recorded.get("published"):
+            suffixes.insert(2, "viewer.parquet")
+        for suffix in suffixes:
             path = series / f"{game_id}.{suffix}"
             file_hash = digest(path)
             if suffix == "parquet":
@@ -157,7 +174,7 @@ def audit(series):
         rounds.append(dict(round=schedule["ordinal"], id=game_id, winner=names[winner], turn=result["turn"],
                            seats=names, turnOrder=schedule["turnOrder"], points=points,
                            resultSequence=result_sequence, offers=len(offers), trades=traded,
-                           closures=dict(closures), events=count + 1))
+                           closures=dict(closures), tradePairs=dict(trade_pairs), events=count + 1))
     standings = []
     for name, metric in totals.items():
         standings.append(dict(player=name, **metric, averagePlace=metric["place"] / metric["games"],

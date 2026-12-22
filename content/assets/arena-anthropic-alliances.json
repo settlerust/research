@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "kind": "competition",
+  "id": "anthropic-alliances-2026-09-25",
+  "title": "Opus 5.5 vs Opus 5 vs Sonnet 5 vs Expert",
+  "date": "2026-09-25",
+  "caption": "Three language models played ten boards against Expert with fresh memory and no standings from earlier games.",
+  "runtimeSha256": "e72f8c04a501a99b7899fb27e76b19c0eab35e9639e498876aeed87140f17e12",
+  "replayBaseUrl": "/replay",
+  "conditions": {
+    "pointsToWin": 10,
+    "turnSeconds": 120,
+    "spectatorSeconds": 45,
+    "spectateEveryTurns": 4,
+    "contextWindowMoves": 20,
+    "contextRecentMoves": 4,
+    "contextMaxChars": 60000,
+    "searchMilliseconds": 500,
+    "maxTurns": 400,
+    "maxRequests": 1800,
+    "maxTokens": 16384,
+    "reasoningEffort": "low",
+    "turnTokenBudget": 50000,
+    "spectatorTokenBudget": 6000,
+    "turnRequestLimit": 24,
+    "concurrency": 2
+  },
+  "participants": [
+    {
+      "id": "opus-5",
+      "name": "Opus 5",
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "opus-55",
+      "name": "Opus 5.5",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "sonnet-5",
+      "name": "Sonnet 5",
+      "model": "claude-sonnet-5",
+      "provider": "anthropic",
+      "input": "text-and-image",
+      "kind": "llm"
+    },
+    {
+      "id": "expert",
+      "name": "Expert",
+      "model": "expert-ntuple",
+      "provider": "local",
+      "input": "text",
+      "kind": "expert",
+      "search": {
+        "depth": 3,
+        "milliseconds": 4000,
+        "nodeBudget": 1200000,
+        "checkpointSha256": "f8e61e66e0279b0fe67f5f4d6be0ad3ca0a86617e91ed24fe08a34a997b46f0c"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "gameId": "anthropic-alliances-2026-09-25-01",
+      "seed": "anthropic-alliances-2026-09-25/board/1",
+      "seats": [
+        "opus-5",
+        "expert",
+        "sonnet-5",
+        "opus-55"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          6,
+          9,
+          5,
+          10
+        ],
+        "turns": 85,
+        "durationSeconds": 1622.242
+      },
+      "replay": null
+    },
+    {
+      "number": 2,
+      "gameId": "anthropic-alliances-2026-09-25-02",
+      "seed": "anthropic-alliances-2026-09-25/board/2",
+      "seats": [
+        "expert",
+        "opus-5",
+        "sonnet-5",
+        "opus-55"
+      ],
+      "openingOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "turnOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 1,
+        "points": [
+          9,
+          11,
+          6,
+          8
+        ],
+        "turns": 89,
+        "durationSeconds": 2147.706
+      },
+      "replay": null
+    },
+    {
+      "number": 3,
+      "gameId": "anthropic-alliances-2026-09-25-03",
+      "seed": "anthropic-alliances-2026-09-25/board/3",
+      "seats": [
+        "expert",
+        "opus-5",
+        "opus-55",
+        "sonnet-5"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          8,
+          6,
+          4
+        ],
+        "turns": 70,
+        "durationSeconds": 1376.082
+      },
+      "replay": null
+    },
+    {
+      "number": 4,
+      "gameId": "anthropic-alliances-2026-09-25-04",
+      "seed": "anthropic-alliances-2026-09-25/board/4",
+      "seats": [
+        "expert",
+        "opus-55",
+        "sonnet-5",
+        "opus-5"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          6,
+          5,
+          3,
+          10
+        ],
+        "turns": 60,
+        "durationSeconds": 1126.274
+      },
+      "replay": null
+    },
+    {
+      "number": 5,
+      "gameId": "anthropic-alliances-2026-09-25-05",
+      "seed": "anthropic-alliances-2026-09-25/board/5",
+      "seats": [
+        "opus-5",
+        "expert",
+        "sonnet-5",
+        "opus-55"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 3,
+        "points": [
+          6,
+          8,
+          3,
+          10
+        ],
+        "turns": 77,
+        "durationSeconds": 1487.91
+      },
+      "replay": null
+    },
+    {
+      "number": 6,
+      "gameId": "anthropic-alliances-2026-09-25-06",
+      "seed": "anthropic-alliances-2026-09-25/board/6",
+      "seats": [
+        "opus-55",
+        "expert",
+        "opus-5",
+        "sonnet-5"
+      ],
+      "openingOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "turnOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 2,
+        "points": [
+          8,
+          8,
+          10,
+          6
+        ],
+        "turns": 53,
+        "durationSeconds": 1301.767
+      },
+      "replay": null
+    },
+    {
+      "number": 7,
+      "gameId": "anthropic-alliances-2026-09-25-07",
+      "seed": "anthropic-alliances-2026-09-25/board/7",
+      "seats": [
+        "sonnet-5",
+        "expert",
+        "opus-5",
+        "opus-55"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 1,
+        "points": [
+          2,
+          10,
+          8,
+          9
+        ],
+        "turns": 70,
+        "durationSeconds": 1452.373
+      },
+      "replay": null
+    },
+    {
+      "number": 8,
+      "gameId": "anthropic-alliances-2026-09-25-08",
+      "seed": "anthropic-alliances-2026-09-25/board/8",
+      "seats": [
+        "expert",
+        "opus-55",
+        "sonnet-5",
+        "opus-5"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          7,
+          3,
+          7
+        ],
+        "turns": 77,
+        "durationSeconds": 1637.134
+      },
+      "replay": null
+    },
+    {
+      "number": 9,
+      "gameId": "anthropic-alliances-2026-09-25-09",
+      "seed": "anthropic-alliances-2026-09-25/board/9",
+      "seats": [
+        "opus-5",
+        "expert",
+        "sonnet-5",
+        "opus-55"
+      ],
+      "openingOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "turnOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          10,
+          7,
+          7,
+          8
+        ],
+        "turns": 94,
+        "durationSeconds": 2466.646
+      },
+      "replay": null
+    },
+    {
+      "number": 10,
+      "gameId": "anthropic-alliances-2026-09-25-10",
+      "seed": "anthropic-alliances-2026-09-25/board/10",
+      "seats": [
+        "opus-5",
+        "sonnet-5",
+        "opus-55",
+        "expert"
+      ],
+      "openingOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "turnOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outcome": {
+        "status": "completed",
+        "winnerSeat": 0,
+        "points": [
+          11,
+          5,
+          5,
+          6
+        ],
+        "turns": 69,
+        "durationSeconds": 1594.434
+      },
+      "replay": null
+    }
+  ]
+}
