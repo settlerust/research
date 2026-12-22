@@ -82,6 +82,7 @@ def audit(series):
         counters = [Counter() for _ in names]
         requests, offers, closures = {}, {}, Counter()
         trade_pairs = Counter()
+        turn, first_city = 0, None
         result, view, won, traded, elapsed, last_version = None, None, [], 0, 0, -1
         result_sequence = None
         for count, line in enumerate((series / f"{game_id}.journal.jsonl").open()):
@@ -135,6 +136,8 @@ def audit(series):
                 notes.append(dict(round=schedule["ordinal"], sequence=count, player=names[seat], **payload))
             elif kind == "chat":
                 metric["chats"] += 1
+                if row["visibility"] == "public":
+                    metric["publicChats"] += 1
                 conversations.append(dict(round=schedule["ordinal"], sequence=count, player=names[seat], **payload))
             elif kind == "baseline_decision":
                 metric["baselineDecisions"] += 1
@@ -157,7 +160,18 @@ def audit(series):
                             counters[event["winner"]]["offersAcceptedFromOthers"] += 1
                     elif event["type"] == "rule":
                         rule = event["event"]
-                        if rule["type"] == "timed_out":
+                        if rule["type"] == "turn_changed":
+                            turn = rule["turn"]
+                        elif rule["type"] == "produced" and turn > 0:
+                            # The same event also distributes starting resources during setup.
+                            counters[rule["player"]]["resourcesFromRolls"] += sum(rule["resources"])
+                        elif rule["type"] == "bank_traded":
+                            counters[rule["player"]]["bankTrades"] += 1
+                        elif rule["type"] == "built_city":
+                            counters[rule["player"]]["citiesBuilt"] += 1
+                            if first_city is None:
+                                first_city = dict(player=names[rule["player"]], turn=turn)
+                        elif rule["type"] == "timed_out":
                             counters[rule["player"]]["engineTimeouts"] += 1
                         elif rule["type"] == "traded":
                             traded += 1
@@ -177,6 +191,10 @@ def audit(series):
             assert player["entrantId"] == entrant_key(config["players"][seat])
             assert player["name"] == names[seat]
             assert player["points"] == points[seat]
+            final = result["players"][seat]
+            assert counters[seat]["citiesBuilt"] == final["cities"]
+            counters[seat]["buildingPoints"] = final["settlements"] + 2 * final["cities"]
+            counters[seat]["playerTrades"] = counters[seat]["acceptedOffers"] + counters[seat]["offersAcceptedFromOthers"]
             assert player["startingPosition"] == schedule["turnOrder"].index(seat) + 1
             place = 1 if seat == winner else 2 + sum(points[other] > points[seat] for other in range(4) if other != winner) + (sum(points[other] == points[seat] for other in range(4) if other != winner) - 1) / 2
             assert place == player["place"]
@@ -200,7 +218,7 @@ def audit(series):
             inventory.append(dict(path=path.name, sha256=file_hash, bytes=path.stat().st_size))
         all_closures.update(closures)
         rounds.append(dict(round=schedule["ordinal"], id=game_id, winner=names[winner], turn=result["turn"],
-                           seats=names, turnOrder=schedule["turnOrder"], points=points,
+                           seats=names, turnOrder=schedule["turnOrder"], points=points, firstCity=first_city,
                            resultSequence=result_sequence, offers=len(offers), trades=traded,
                            closures=dict(closures), tradePairs=dict(trade_pairs), events=count + 1))
     standings = []
