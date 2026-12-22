@@ -25,8 +25,7 @@ MODELS = {
 EXHIBITS = {
     ASTRA_SERIES: (
         "2026-12-22",
-        "Each player started twice in each position. The first eight games count. "
-        "Two later games lost model access and are excluded.",
+        "Each player started twice in each position across eight different boards.",
     ),
     "kimi-glm-deepseek-expert-text-2026-09-17": (
         "2026-09-17",
