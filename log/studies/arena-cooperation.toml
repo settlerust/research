@@ -1,0 +1,12 @@
+id = "log/arena-cooperation"
+title = "Table talk against Expert"
+created = "2026-12-21"
+updated = "2026-12-21"
+status = "complete"
+question = "How often did conversational players win against Expert in the September follow-ups, and when did their agreements hold?"
+outcome = "Opus 5.5 seats won six games, Kimi four and GLM three in separate ten-game series against two Experts. Opus 5 won five of ten at a mixed table. Standings, opponents and deadlines differed across series."
+next_step = "Compare the same roster and boards with and without chat under a fixed clock."
+attribution = "Codex audited the saved Anthropic journals and compiled the report. The arena credits Luna for the two Anthropic series. GLM and Kimi analysis attribution is unknown."
+reports = ["reports/arena-cooperation.mdx"]
+logs = ["log/2026-12-21.mdx"]
+legacy_experiments = []

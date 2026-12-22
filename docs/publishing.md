@@ -77,6 +77,11 @@ implementation into an MDX expression.
 
 ## LLM competitions
 
+The [LLM arena](llm.mdx) links each lineup to its dated report. Keep repeated
+players separate by entrant ID. Use the frozen plan and audited results for
+each competition. When a recording has no verified public copy, keep the
+round and set its replay to `null`.
+
 `<ResearchCompetition asset="llm-arena-expert-competition" />` renders a complete
 series: exact model identities, derived standings, per-round seat assignments,
 opening and regular turn orders, scores, and links to the full 3D replay.

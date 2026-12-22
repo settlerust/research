@@ -1,51 +1,50 @@
 ---
 title: Settlers research
-summary: Experiments, visual explanations, and a practical guide to building stronger Settlers players.
+summary: What we have learned from building computer players and testing language models at the same table.
 ---
 
 # Building a better settler
 
-We build computer players for Settlers and test how they plan, trade, and act
-under uncertainty. Each finding links to its experiment, recorded results, and
-next question. The project is [open source](https://github.com/settlerust).
+We build computer players for the [Settlers board game](/) and test how they
+plan, trade, and act under uncertainty. The project is
+[open source](https://github.com/settlerust) and welcomes contributions.
 
-| Start here | What you can do |
-| --- | --- |
-| [Experiments](/research/experiments) | Follow the findings from newest to oldest |
-| [Build a client](/research/client) | Write a player and run a long simulation |
-| [Run the server](docs/quickstart.md) | Set up with only the research and server repositories |
-| [Research approaches](approaches/README.md) | Explore the decisions and mechanisms being studied |
+## Language models at the table
 
-## Kimi, GLM, and DeepSeek
+In the [LLM arena](docs/llm.mdx), two Opus 5.5 players traded with each other
+44 times in ten games against two Experts. Opus A won four games and Opus B
+won two. Against two Experts in separate ten-game series, the GLM pair won
+three and the Kimi pair won four. Each seat played for its own win.
 
-GLM won six of ten games against DeepSeek, Kimi K3 and Expert, an expectimax
-player with learned n-tuple tables. [Read the results](reports/llm-arena.mdx)
-and inspect each round's moves, conversation, reasoning and scratchpad. The
-comparison includes substantial timing and provider failures, which limit a
-strategy-only interpretation.
+Read [Table talk against Expert](reports/arena-cooperation.mdx) for the results
+and how the players picked their allies. You can also [watch the original ten
+games](reports/llm-arena.mdx), where GLM won six against DeepSeek, Kimi and
+Expert. The language models had search advice, and missed deadlines affected play.
 
-## The current baseline
+## How Expert learned to play
 
-**`ntuple-leaf`** combines expectimax search with [learned position values](docs/concepts.md#learned-leaf). In
-its registered protocol comparison, it won 46 of 80 games against 25 for the
-previous hand-written-leaf search. All 80 games completed.
+We started with players that estimate how long it will take to afford their
+next build. A planner that accounted for bank and port exchanges
+[won 20 of 80 games](reports/liquidity-baseline.mdx), compared with 26 for
+the original planner.
 
-<ResearchChart asset="ntuple-leaf-protocol-wins" />
+Looking ahead and learning to value positions proved more useful. Our current
+reference, **Expert**, combines a search through possible moves and dice rolls
+with values learned from played positions. In its
+[baseline comparison](reports/ntuple-leaf-protocol.mdx), that learned evaluator
+won 46 of 80 games, while the same search with hand-written values won 25. All 80
+games finished, though the result covers one lineup and seating scheme.
 
-That result concerns one lineup and one relative seating scheme. Read the
-[experiment and replay](reports/ntuple-leaf-protocol.mdx), the later
-[seating findings](reports/arena-seating.mdx), and the [current evidence boundary](docs/status.md)
-before generalizing. New comparisons use both relative orders of the candidate
-and reference. The [latest retests](reports/tables-retest.mdx) identify a promising
-leaf blend; it still needs a protocol cohort before replacing this baseline.
+Later tests showed why careful comparisons matter. [Who acts before whom](reports/arena-seating.mdx)
+can change the apparent winner, so we now swap the two competing players as
+well as rotate their seats. A [blend of learned and hand-written values](reports/blend-protocol.mdx)
+looked promising in fast tests, but its 160-game server comparison was
+inconclusive. The learned evaluator remains the reference.
 
-## Explore the research
-
-<StrategyAtlas asset="strategy-atlas" />
-
-Each approach connects a game decision to a proposed mechanism and an experiment.
-The [experiment timeline](/research/experiments) shows what has been tested;
-the [roadmap](docs/roadmap.md) shows what remains open.
+[Browse all experiments](/research/experiments) for individual findings and
+replays, or read the [current evidence](docs/status.md) for the remaining limits.
+To contribute, [build a client](/research/client) or explore the
+[Strategy atlas](approaches/README.md).
 
 <AgentContext title="Run matches and contribute">
 
